@@ -1,0 +1,35 @@
+name: Zen Infra CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: CI Pipeline
+    runs-on: [self-hosted, linux, x64]
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Display runner information
+        run: |
+          echo "GitHub Actions runner is working"
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF_NAME"
+
+      - name: Check system information
+        run: |
+          whoami
+          hostname
+          pwd
+          df -h
+
+      - name: Pipeline completed
+        run: echo "CI Pipeline executed successfully"
